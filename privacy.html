@@ -3,23 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — Word Note Pro</title>
+  <title>Privacy Policy — Word Note Pro (UXP Plugin for Adobe Premiere)</title>
   <style>
     :root { --bg:#121316; --card:#1b1d22; --text:#eceff4; --muted:#9aa3b2; --accent:#5b9bff; --border:#2b2f38; }
     * { box-sizing: border-box; }
     body { margin: 0; font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-    main { max-width: 780px; margin: 40px auto; padding: 0 20px 48px; }
+    main { max-width: 820px; margin: 40px auto; padding: 0 20px 48px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; }
-    h1 { margin: 0 0 6px; font-size: 26px; }
+    h1 { margin: 0 0 6px; font-size: 25px; }
     h2 { margin: 26px 0 10px; font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 24px; }
+    h3 { margin: 18px 0 6px; font-size: 15.5px; color: var(--accent); }
+    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 20px; }
+    .lang-jump { display: inline-flex; gap: 12px; margin-bottom: 18px; font-size: 13.5px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     code { background: #121316; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
-    ul { padding-left: 20px; }
+    ul, ol { padding-left: 20px; }
     li { margin-bottom: 8px; }
     .top-nav { margin-bottom: 16px; font-size: 13.5px; }
-    hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
   </style>
 </head>
 <body>
@@ -28,37 +30,73 @@
     <div class="card">
       <h1>Privacy Policy — Word Note Pro</h1>
       <div class="meta">
-        Effective Date: December 1, 2026 · Plugin ID: <code>5829b138</code> · Developer: Joel Lucas Moura · Contact: <a href="mailto:falecomjoellucas@gmail.com">falecomjoellucas@gmail.com</a>
+        <strong>UXP Plugin for Adobe Premiere</strong> (v26.0+, Windows &amp; macOS) · Plugin ID: <code>5829b138</code><br />
+        Effective Date: December 1, 2026 (1º de dezembro de 2026) · Developer: Joel Lucas Moura · <a href="mailto:falecomjoellucas@gmail.com">falecomjoellucas@gmail.com</a>
+      </div>
+      <div class="lang-jump">
+        <a href="#en">English</a> · <a href="#pt">Português (PT-BR)</a>
       </div>
 
-      <h2>1. Zero Personal Data Collection (100% Offline)</h2>
-      <p><strong>Word Note Pro</strong> is a paid, proprietary plugin for Adobe Premiere Pro that operates <strong>100% locally and offline</strong>.</p>
-      <ul>
-        <li><strong>No Personal Information Collected:</strong> We do <strong>not</strong> collect, transmit, rent, sell, or share any personal data, personally identifiable information (PII), script contents, usage analytics, crash telemetry, or tracking identifiers.</li>
-        <li><strong>No Outbound Network Access:</strong> The production package declares zero external network domains (<code>network.domains: []</code> and <code>webview.domains: []</code>). The plugin never communicates with external servers.</li>
-        <li><strong>Local Files &amp; Preferences Only:</strong> Any document you open, edit, or save (<code>.txt</code>, <code>.md</code>, <code>.srt</code>, <code>.vtt</code>, <code>.csv</code>, <code>.json</code>, <code>.log</code>, <code>.docx</code>, <code>.pdf</code>) stays strictly on your computer via user-approved dialogs (<code>localFileSystem: "request"</code>). Interface preferences (font size, word wrap, line numbers, screenplay formatting, language, and the local token to reopen the last file) are stored exclusively on your device inside Adobe UXP's local <code>plugin-data:/prefs.json</code> folder.</li>
-      </ul>
+      <section id="en">
+        <h2>1. Overview — 100% Local &amp; Offline Architecture</h2>
+        <p><strong>Word Note Pro</strong> is a commercial, proprietary <strong>UXP Plugin for Adobe Premiere</strong> engineered to run <strong>100% locally and offline</strong> on your workstation.</p>
+        <ul>
+          <li><strong>Zero Personal Data Collection:</strong> We do <strong>not</strong> collect, transmit, rent, sell, or share any personal data, personally identifiable information (PII), script/subtitle contents, project metadata, usage analytics, crash telemetry, or tracking identifiers.</li>
+          <li><strong>Zero Outbound Network Calls:</strong> The production package declares empty network permissions (<code>network.domains: []</code> and <code>webview.domains: []</code>). The Plugin never contacts external servers or APIs.</li>
+        </ul>
 
-      <h2>2. Payments &amp; Billing</h2>
-      <p>Purchases, billing, taxes, invoicing, and payment data are processed exclusively by the <strong>Adobe Creative Cloud Marketplace</strong> and its authorized payment processor. We never receive, view, or store your payment credentials.</p>
+        <h2>2. Local Data &amp; Manifest Permissions Explained</h2>
+        <p>Every permission declared in <code>manifest.json</code> is strictly limited to local script and subtitle editing inside Adobe Premiere:</p>
+        <ul>
+          <li><code>localFileSystem: "request"</code> — Opens and saves local documents (<code>.txt</code>, <code>.md</code>, <code>.srt</code>, <code>.vtt</code>, <code>.csv</code>, <code>.json</code>, <code>.log</code>, <code>.docx</code>, <code>.pdf</code>) exclusively via user-initiated file dialogs, and stores non-sensitive UI preferences (font size, word wrap, line numbers, screenplay formatting mode, language, and the local UXP persistent token for reopening your last file) strictly on your computer in <code>plugin-data:/prefs.json</code>.</li>
+          <li><code>webview</code> (<code>allowLocalRendering: "yes"</code>, <code>domains: []</code>, <code>enableMessageBridge: "localOnly"</code>) — Renders the local CodeMirror 6 editor interface from <code>plugin:/webview-ui/</code> with zero remote URLs.</li>
+          <li><code>clipboard: "readAndWrite"</code> — Used solely when you click <strong>Copy</strong> or paste text in the editor.</li>
+          <li><code>launchProcess</code> (<code>schemes: ["https"]</code>, <code>extensions: [".pdf"]</code>) — Used strictly to open local <code>.pdf</code> scripts in your operating system's default viewer upon your request.</li>
+        </ul>
 
-      <h2>3. Third-Party Services</h2>
-      <p>Because <strong>Word Note Pro</strong> operates completely offline, no data is sent to third-party servers or external APIs. Bundled runtime libraries execute locally on your machine.</p>
+        <h2>3. Payments, Perpetual License &amp; Three Independent Layers</h2>
+        <p>Word Note Pro is sold as a <strong>one-time purchase (perpetual license)</strong> through the <strong>Adobe Creative Cloud Marketplace</strong>. Commerce and licensing data are handled across three strictly independent layers:</p>
+        <ol>
+          <li><strong>Adobe Creative Cloud Marketplace (Adobe Inc.):</strong> Manages your Adobe ID account, plugin distribution, installation, updates, and native license validation through the <em>Adobe Creative Cloud Desktop</em> application. See the <a href="https://www.adobe.com/privacy/policy.html" target="_blank" rel="noopener noreferrer">Adobe Privacy Policy</a>.</li>
+          <li><strong>Merchant of Record &amp; Payment Processing (FastSpring / Authorized Partners):</strong> Handles checkout, credit card/payment processing, invoicing, global tax/VAT compliance, and refund requests. See the <a href="https://fastspring.com/privacy/" target="_blank" rel="noopener noreferrer">FastSpring Privacy Policy</a>.</li>
+          <li><strong>Developer (Joel Lucas Moura):</strong> Never receives, accesses, or stores credit card or payment credentials. The Developer only has access to non-sensitive marketplace payout summaries and any support emails you voluntarily send to <a href="mailto:falecomjoellucas@gmail.com">falecomjoellucas@gmail.com</a>.</li>
+        </ol>
 
-      <h2>4. Contact</h2>
-      <p>If you have any questions about this Privacy Policy, please contact <a href="mailto:falecomjoellucas@gmail.com">falecomjoellucas@gmail.com</a>.</p>
+        <h2>4. Support &amp; Legal Compliance (LGPD, Marco Civil &amp; GDPR)</h2>
+        <p>If you email support, your email address and message are used exclusively to provide technical assistance and are never sold or disclosed to third parties. This policy complies with the <strong>Brazilian General Data Protection Law (LGPD — Law No. 13.709/2018)</strong>, the <strong>Brazilian Civil Rights Framework for the Internet (Marco Civil — Law No. 12.965/2014)</strong>, and the <strong>EU General Data Protection Regulation (GDPR — Regulation (EU) 2016/679)</strong>. You remain in complete control of all local files and may request deletion of any prior support email at <a href="mailto:falecomjoellucas@gmail.com">falecomjoellucas@gmail.com</a>.</p>
+      </section>
 
       <hr />
 
-      <h2>Política de Privacidade (Português)</h2>
-      <p>O <strong>Word Note Pro</strong> é um plugin pago e proprietário que funciona <strong>100% offline e localmente</strong> dentro do Adobe Premiere Pro:</p>
-      <ul>
-        <li><strong>Nenhuma Coleta de Dados:</strong> Não coletamos, transmitimos nem armazenamos dados pessoais, conteúdo dos seus roteiros/legendas, telemetria ou analytics em servidores externos.</li>
-        <li><strong>Sem Acesso à Internet:</strong> O pacote de produção não declara permissões de rede externa (<code>network.domains: []</code>).</li>
-        <li><strong>Armazenamento Exclusivamente Local:</strong> Seus arquivos permanecem apenas no seu computador e as preferências do painel são salvas localmente em <code>plugin-data:/prefs.json</code>.</li>
-        <li><strong>Pagamentos:</strong> Todas as transações são processadas pelo <strong>Adobe Creative Cloud Marketplace</strong>. Não temos acesso a dados bancários ou de cartão.</li>
-        <li><strong>Contato:</strong> <a href="mailto:falecomjoellucas@gmail.com">falecomjoellucas@gmail.com</a></li>
-      </ul>
+      <section id="pt">
+        <h2>Política de Privacidade (Português — PT-BR)</h2>
+
+        <h3>1. Visão Geral — Arquitetura 100% Local e Offline</h3>
+        <p>O <strong>Word Note Pro</strong> é um <strong>UXP Plugin for Adobe Premiere</strong> comercial e proprietário, desenvolvido para funcionar <strong>100% localmente e offline</strong> no seu computador.</p>
+        <ul>
+          <li><strong>Zero Coleta de Dados Pessoais:</strong> Não coletamos, transmitimos, alugamos, vendemos ou compartilhamos dados pessoais, conteúdo de roteiros/legendas, metadados de projeto, telemetria, analytics ou identificadores de rastreamento.</li>
+          <li><strong>Zero Chamadas de Rede:</strong> O pacote de produção declara listas de rede vazias (<code>network.domains: []</code> e <code>webview.domains: []</code>). O Plugin nunca se comunica com servidores externos.</li>
+        </ul>
+
+        <h3>2. Dados Locais e Permissões Declaradas (`manifest.json`)</h3>
+        <ul>
+          <li><code>localFileSystem: "request"</code> — Abre e salva documentos locais (<code>.txt</code>, <code>.md</code>, <code>.srt</code>, <code>.vtt</code>, <code>.csv</code>, <code>.json</code>, <code>.log</code>, <code>.docx</code>, <code>.pdf</code>) exclusivamente mediante ação do usuário, e salva preferências visuais localmente em <code>plugin-data:/prefs.json</code>.</li>
+          <li><code>webview</code> (<code>allowLocalRendering: "yes"</code>, <code>domains: []</code>, <code>enableMessageBridge: "localOnly"</code>) — Renderiza a interface local do CodeMirror 6 a partir de <code>plugin:/webview-ui/</code>, sem URLs remotas.</li>
+          <li><code>clipboard: "readAndWrite"</code> — Utilizado somente ao copiar ou colar texto no editor.</li>
+          <li><code>launchProcess</code> (<code>schemes: ["https"]</code>, <code>extensions: [".pdf"]</code>) — Utilizado exclusivamente para abrir arquivos <code>.pdf</code> locais no visualizador padrão do sistema.</li>
+        </ul>
+
+        <h3>3. Pagamentos, Licença Perpétua e 3 Camadas Independentes</h3>
+        <p>O Word Note Pro é vendido em modelo de <strong>compra única (licença perpétua)</strong> pelo <strong>Adobe Creative Cloud Marketplace</strong>, com separação clara em três camadas independentes:</p>
+        <ol>
+          <li><strong>Adobe Creative Cloud Marketplace (Adobe Inc.):</strong> Gerencia conta Adobe ID, instalação, atualizações e validação nativa da licença pelo aplicativo <em>Adobe Creative Cloud Desktop</em> (<a href="https://www.adobe.com/br/privacy/policy.html" target="_blank" rel="noopener noreferrer">Política de Privacidade da Adobe</a>).</li>
+          <li><strong>Merchant of Record e Pagamentos (FastSpring / Parceiros Autorizados):</strong> Processa checkout, cartão de crédito, faturamento, impostos globais/VAT e reembolsos (<a href="https://fastspring.com/privacy/" target="_blank" rel="noopener noreferrer">Política de Privacidade da FastSpring</a>).</li>
+          <li><strong>Desenvolvedor (Joel Lucas Moura):</strong> Nunca recebe, acessa nem armazena dados de cartão ou pagamento; acessa apenas relatórios não sensíveis de repasse do Marketplace e e-mails enviados voluntariamente ao suporte (<a href="mailto:falecomjoellucas@gmail.com">falecomjoellucas@gmail.com</a>).</li>
+        </ol>
+
+        <h3>4. Conformidade Legal (LGPD, Marco Civil e GDPR)</h3>
+        <p>Esta política atende à <strong>LGPD (Lei nº 13.709/2018)</strong>, ao <strong>Marco Civil da Internet (Lei nº 12.965/2014)</strong> e ao <strong>GDPR (UE 2016/679)</strong>. E-mails enviados ao suporte são usados apenas para atendimento técnico e podem ter sua exclusão solicitada a qualquer momento pelo e-mail <a href="mailto:falecomjoellucas@gmail.com">falecomjoellucas@gmail.com</a>.</p>
+      </section>
     </div>
   </main>
 </body>

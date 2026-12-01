@@ -3,22 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Help &amp; Support — Word Note Pro</title>
+  <title>Help &amp; Support — Word Note Pro (UXP Plugin for Adobe Premiere)</title>
   <style>
     :root { --bg:#121316; --card:#1b1d22; --text:#eceff4; --muted:#9aa3b2; --accent:#5b9bff; --border:#2b2f38; }
     * { box-sizing: border-box; }
     body { margin: 0; font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-    main { max-width: 780px; margin: 40px auto; padding: 0 20px 48px; }
+    main { max-width: 820px; margin: 40px auto; padding: 0 20px 48px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; }
-    h1 { margin: 0 0 6px; font-size: 26px; }
+    h1 { margin: 0 0 6px; font-size: 25px; }
     h2 { margin: 26px 0 10px; font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 24px; }
+    h3 { margin: 18px 0 6px; font-size: 15.5px; color: var(--accent); }
+    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 20px; }
+    .lang-jump { display: inline-flex; gap: 12px; margin-bottom: 18px; font-size: 13.5px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    kbd { background: #121316; border: 1px solid var(--border); padding: 2px 6px; border-radius: 4px; font-size: 12.5px; }
-    ul { padding-left: 20px; }
+    code, kbd { background: #121316; border: 1px solid var(--border); padding: 2px 6px; border-radius: 4px; font-size: 12.5px; }
+    ul, ol { padding-left: 20px; }
     li { margin-bottom: 8px; }
     .top-nav { margin-bottom: 16px; font-size: 13.5px; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
   </style>
 </head>
 <body>
@@ -26,26 +29,77 @@
     <div class="top-nav"><a href="./index.html">← Word Note Pro Legal &amp; Support</a></div>
     <div class="card">
       <h1>Help &amp; Support — Word Note Pro</h1>
-      <div class="meta">Script &amp; Subtitle Editor for Adobe Premiere Pro 26.0+</div>
+      <div class="meta">
+        <strong>UXP Plugin for Adobe Premiere</strong> · Compatibility: Adobe Premiere 26.0+ (Windows &amp; macOS) · Plugin ID: <code>5829b138</code>
+      </div>
+      <div class="lang-jump">
+        <a href="#en">English</a> · <a href="#pt">Português (PT-BR)</a>
+      </div>
 
-      <h2>Getting Started</h2>
-      <ul>
-        <li>Open Adobe Premiere Pro (v26.0 or later) and go to <strong>Window &gt; Extensions &gt; Word Note Pro</strong>.</li>
-        <li>Click <strong>Open</strong> or drag and drop a <code>.txt</code>, <code>.srt</code>, <code>.vtt</code>, <code>.md</code>, <code>.csv</code>, <code>.json</code>, <code>.docx</code>, or <code>.pdf</code> file directly onto the A4 sheet.</li>
-        <li>Toggle <strong>Script</strong> for automatic or manual screenplay formatting (Scene Headings, Characters, Dialogue, Parentheticals, Transitions) and <strong>Page</strong> to switch between A4 Paper and Plain mode.</li>
-        <li>Place your timeline playhead in Premiere Pro, place your cursor on any line of the script, and click <strong>◆ Marker</strong> to create a named timeline marker (with full Undo support).</li>
-      </ul>
+      <section id="en">
+        <h2>1. Installation via Adobe Creative Cloud Marketplace</h2>
+        <ol>
+          <li>Purchase and install <strong>Word Note Pro</strong> from the <strong>Adobe Creative Cloud Marketplace</strong> (via the <em>Adobe Creative Cloud Desktop</em> app).</li>
+          <li>Launch <strong>Adobe Premiere</strong> (v26.0 or newer).</li>
+          <li>Open the panel from the top menu: <strong>Window &gt; UXP Plugins &gt; Word Note Pro</strong>.</li>
+        </ol>
 
-      <h2>Keyboard Shortcuts</h2>
-      <ul>
-        <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>N</kbd> — New document</li>
-        <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>O</kbd> — Open file</li>
-        <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>S</kbd> — Save file (<kbd>Shift</kbd> for Save As)</li>
-        <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd> — Open Find &amp; Replace bar</li>
-      </ul>
+        <h2>2. Quick Start</h2>
+        <ul>
+          <li><strong>Open or Drag &amp; Drop:</strong> Click <strong>Open</strong> or drag and drop <code>.txt</code>, <code>.srt</code>, <code>.vtt</code>, <code>.md</code>, <code>.csv</code>, <code>.json</code>, <code>.log</code>, <code>.docx</code>, or <code>.pdf</code> files directly onto the A4 page.</li>
+          <li><strong>Screenplay Mode &amp; A4 Page:</strong> Toggle <strong>Script</strong> for automatic or manual screenplay formatting (Scene Headings, Characters, Dialogue, Parentheticals, Transitions) and <strong>Page</strong> to switch between A4 Paper and Plain mode.</li>
+          <li><strong>Timeline Markers:</strong> Place your playhead anywhere on an active sequence in Adobe Premiere, select a line in the editor, and click <strong>◆ Marker</strong> to create a named timeline marker with full Undo support.</li>
+        </ul>
 
-      <h2>Contact Support</h2>
-      <p>Need help or want to report an issue? Email us directly at <a href="mailto:falecomjoellucas@gmail.com">falecomjoellucas@gmail.com</a> (please include your Premiere Pro version and operating system).</p>
+        <h2>3. Keyboard Shortcuts</h2>
+        <ul>
+          <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>N</kbd> — New document</li>
+          <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>O</kbd> — Open file</li>
+          <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>S</kbd> — Save (<kbd>Shift</kbd> for Save As)</li>
+          <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd> — Open Find &amp; Replace</li>
+        </ul>
+
+        <h2>4. Billing, Perpetual License &amp; Refunds FAQ</h2>
+        <ul>
+          <li><strong>How does licensing work?</strong> Word Note Pro is a <strong>one-time purchase (perpetual license)</strong> managed natively by your Adobe ID inside the <strong>Adobe Creative Cloud Marketplace</strong>. No external license key or account login is required.</li>
+          <li><strong>How do I reinstall on another machine?</strong> Sign in to the <em>Adobe Creative Cloud Desktop</em> app with the same Adobe ID used for purchase and click <strong>Install</strong> under <em>Plugins &gt; Manage Plugins</em>.</li>
+          <li><strong>How do I get an invoice or request a refund?</strong> Purchases, invoices, and refunds are processed by the <strong>Adobe Creative Cloud Marketplace</strong> and its Merchant of Record (<strong>FastSpring</strong>). Use the receipt link emailed by FastSpring or visit your Adobe Creative Cloud Marketplace order history.</li>
+          <li><strong>Will uninstalling affect my scripts or projects?</strong> No. All your local scripts, subtitles, and Adobe Premiere projects remain 100% intact on your computer.</li>
+        </ul>
+
+        <h2>5. Technical Support</h2>
+        <p>Email <a href="mailto:falecomjoellucas@gmail.com">falecomjoellucas@gmail.com</a> with your Adobe Premiere version, operating system (Windows/macOS), and a brief description of the issue.</p>
+      </section>
+
+      <hr />
+
+      <section id="pt">
+        <h2>Ajuda e Suporte (Português — PT-BR)</h2>
+
+        <h3>1. Instalação pelo Adobe Creative Cloud Marketplace</h3>
+        <ol>
+          <li>Adquira e instale o <strong>Word Note Pro</strong> pelo <strong>Adobe Creative Cloud Marketplace</strong> (via aplicativo <em>Adobe Creative Cloud Desktop</em>).</li>
+          <li>Abra o <strong>Adobe Premiere</strong> (versão 26.0 ou superior).</li>
+          <li>No menu superior, acesse: <strong>Janela &gt; Plugins UXP &gt; Word Note Pro</strong> (<em>Window &gt; UXP Plugins &gt; Word Note Pro</em>).</li>
+        </ol>
+
+        <h3>2. Uso Rápido</h3>
+        <ul>
+          <li><strong>Abrir ou Arrastar e Soltar:</strong> Clique em <strong>Abrir</strong> ou arraste arquivos <code>.txt</code>, <code>.srt</code>, <code>.vtt</code>, <code>.md</code>, <code>.csv</code>, <code>.json</code>, <code>.log</code>, <code>.docx</code> ou <code>.pdf</code> direto sobre a folha A4.</li>
+          <li><strong>Modo Roteiro e Folha A4:</strong> Use <strong>Roteiro</strong> para formatação automática ou manual (Cena, Personagem, Fala, Parêntese, Transição) e <strong>Folha</strong> para alternar entre papel A4 e visão simples.</li>
+          <li><strong>Marcadores na Timeline:</strong> Posicione o cursor da timeline no Adobe Premiere, clique na linha desejada no editor e pressione <strong>◆ Marcador</strong> para criar um marcador nomeado com suporte completo a Desfazer (Ctrl+Z).</li>
+        </ul>
+
+        <h3>3. Perguntas Frequentes (Compra Única, Fatura e Reembolso)</h3>
+        <ul>
+          <li><strong>Como funciona a licença?</strong> O Word Note Pro é vendido em <strong>compra única (licença perpétua)</strong> vinculada nativamente à sua conta Adobe ID no <strong>Adobe Creative Cloud Marketplace</strong>, 100% offline, sem necessidade de criar conta externa ou digitar serial.</li>
+          <li><strong>Como baixar recibo/fatura ou solicitar reembolso?</strong> Pagamentos, faturas e reembolsos são gerenciados pelo <strong>Adobe Creative Cloud Marketplace</strong> e seu Merchant of Record (<strong>FastSpring</strong>). Utilize o link do recibo enviado pela FastSpring por e-mail ou acesse o histórico de pedidos da sua conta Adobe.</li>
+          <li><strong>Desinstalar o plugin apaga meus arquivos?</strong> Não. Todos os seus roteiros, legendas e projetos do Adobe Premiere permanecem 100% intactos no seu computador.</li>
+        </ul>
+
+        <h3>4. Suporte Técnico</h3>
+        <p>Envie um e-mail para <a href="mailto:falecomjoellucas@gmail.com">falecomjoellucas@gmail.com</a> informando sua versão do Adobe Premiere e sistema operacional (Windows/macOS).</p>
+      </section>
     </div>
   </main>
 </body>
